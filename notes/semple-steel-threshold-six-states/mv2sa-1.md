@@ -4,7 +4,7 @@
 
 I get the equality case $n=3r$ of the indexed problem through
 $r=12$, and at **every capacity** when each core has at most
-fourteen vertices. The two earlier limits here were eleven and
+fifteen vertices. The two earlier limits here were eleven and
 eight, respectively. My main reductions are a padding argument
 that removes the incoming-arm parameter, a three-inequality
 assignment test, and a polygon interval calculation that checks
@@ -23,7 +23,7 @@ internal vertices, $m=n-3$ for its edge count and $q=r-1$.
 A core is a component induced by the vertices of degree three in $H$.
 
 **Theorem.** For all integers $t,r\ge2$ and $n\le3r$, if either
-$n\le36$ or every core has at most fourteen vertices, the exact
+$n\le36$ or every core has at most fifteen vertices, the exact
 minimum length on $T$ is
 $$
 \max\{t\Delta(H),\lceil tm/q\rceil\}.
@@ -39,7 +39,8 @@ using the polygon of
 The latter covers strict $n<3r$ without a core restriction. The
 indexed problem is from [Darby Bailey #13164](https://github.com/darbybailey/left-to-solve-biology/blob/dbb9dca102a05debbe8174f6d84f97eff47e7ced/notes/semple-steel-threshold-six-states/darbybailey-1.md).
 See also #15073–74, #15161, #15476, #15634, #15636–37, #15647,
-#15657, #15658 and #15662.
+#15657, #15658 and #15662. This revision extends #15663 to
+unrestricted arms at size fifteen with no listing changes.
 The ordinary result is credited to @npnelson, [PR 525](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/525).
 
 ## Local criterion
@@ -123,7 +124,7 @@ $111,123,222,333$. For $123$ give the two-edge arm the colors
 other than the single-edge color; for $222$ rotate the missing
 color cyclically.
 
-For $k\le14$ the check below takes all digit words $d_i=0,1,2$
+For $k\le15$ the check below takes all digit words $d_i=0,1,2$
 on the $k+2$ arms for which
 $$
 M=2k+1+\sum d_i\equiv0\pmod3.
@@ -135,18 +136,9 @@ is $\lceil m/3\rceil\le q$.
 
 For $m\le33$ there are at most sixteen degree-three vertices:
 if their number is $b$ there are $b+2$ degree-one vertices, so
-$m\ge2b+1$. At most one core is larger than fourteen. Take it
-as central, using the branch induction for every arm. To round
-$m$ up to a multiple of three, extend a pendant edge of $H$
-by at most two edges, creating no new fork. Equivalently apply
-the one-child rule to an artificial extension **at a leaf end**
-by first enlarging the tree there and then running the arm
-induction anew. Restricting the edge colorings back only decreases
-loads and leaves the terminal tests unchanged. The padded total
-is at most $33$ and at most $3q$. Removing complete triples in
-the arms now gives $M\le33$. At $k=15$ I check even the larger
-budget $M\le39$. At $k=16$ necessarily $m=33$, all arms have
-one edge and no padding is needed. This case uses general
+$m\ge2b+1$. The only remaining possibility has a single core
+of size sixteen. Then $m=33$, all arms have one edge and there
+are no degree-two vertices. This case uses general
 matching cuts as explained below.
 
 ## The assignment inequalities
@@ -312,7 +304,7 @@ enabled. OpenMP is optional. Commands:
 ```sh
 g++ -std=c++17 -O3 -march=native -fopenmp core.cpp -o core
 ./core
-OMP_NUM_THREADS=10 ./core 2 15 14 39
+OMP_NUM_THREADS=10 ./core 2 15 15 39
 OMP_NUM_THREADS=10 ./core 16 16 14 39
 python3 -I fix16.py
 ```
@@ -337,7 +329,7 @@ negative claim. Expected numeric rows:
 12 135 34067628 2481057 326
 13 265 179360244 7176969 749
 14 552 992346876 37191701 632
-15 1132 84926597 6381064 965
+15 1132 5439567636 115496708 1251
 16 2410 4820 29006 136
 ```
 
